@@ -1,3 +1,17 @@
+/**
+ * The Library class. Handles storage and retrieval of books.
+ * 
+ * @author Owen Petersen
+ * @email ojpeters@mtu.edu
+ * 
+ * @author Cruz Gomez
+ * @email @cjgomez@mtu.edu
+ * 
+ * @author Seth Perry
+ * @email sperry@mtu.edu
+ * 
+ * @date 12/7/2026
+ */
 import java.util.Collection;
 
 public class Library {
@@ -16,8 +30,8 @@ public void getAllBooks(){
 
 }
 //A method called removeBook that, given a Book as an input parameter, removes it from your books list.
-public void removeBook(){
-
+public void removeBook(String book){
+bookList.remove(book);
 }
 //A method called getBookById that, given an id as an input parameter, returns the book that has that id.
 public void getBookById(){
