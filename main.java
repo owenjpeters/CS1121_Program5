@@ -1,3 +1,5 @@
+import java.io.IOException;
+
 /**
  * The main class. Used for testing of our other classes. 
  * 
@@ -14,6 +16,13 @@
  */
 public class main {
     public static void main() {
+    try {
+        Library.loadBooks();
+    } catch (IOException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+    }
+    
         
     }
 }
