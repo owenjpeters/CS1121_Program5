@@ -13,13 +13,24 @@
  * @date 12/7/2026
  */
 import java.util.Collection;
+import java.util.Scanner;
+import java.util.List;
+import java.util.ArrayList;
 
-public class Library {
+public class Library{
 /*The Library class will contain the majority of your code. It will have one instance variable: a private list of books.
 
 Your class should have 2 constructors. One constructor that accepts a list of books, and a default constructor. 
 The constructor that accepts a list of books should create a clone of the list and store it in the instance variable. 
 The default constructor should set the books instance variable to an empty list (not null). */  
+        // Constructor that builds the temp book list array from the input parameter .txt file
+        public Library(String filePath) {
+            ArrayList tempBookList = new ArrayList();
+            Scanner bookScanner = new Scanner(filePath);
+                while (bookScanner.hasNextLine()) {
+                    tempBookList.add(bookScanner.nextLine());
+                }
+        }
 
 //A method called loadBooks that, given the name of a file as an input parameter, will read and load all books in the file into the list.
 public void loadBooks(){
@@ -31,7 +42,7 @@ public void getAllBooks(){
 }
 //A method called removeBook that, given a Book as an input parameter, removes it from your books list.
 public void removeBook(String book){
-bookList.remove(book);
+tempBookList.remove(book);
 }
 //A method called getBookById that, given an id as an input parameter, returns the book that has that id.
 public void getBookById(){
