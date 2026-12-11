@@ -30,9 +30,17 @@ The default constructor should set the books instance variable to an empty list 
         // Constructor that builds the temp book list array from the input parameter .txt file
  static String libraryBooksTxt;
 static Book[] allBooks = new Book[212];
- static String title;
- static String author;
- static String keywords;
+private static int id;
+private static String title;
+private static String author;
+private static String keywords;
+ static String bookNumStr;
+ static int bookNum;
+ static int skip;
+ static int newLine;
+ static int newLine2;
+
+
 
         public Library(String filePath) {
             ArrayList tempBookList = new ArrayList();
@@ -44,12 +52,84 @@ static Book[] allBooks = new Book[212];
 
 //A method called loadBooks that, given the name of a file as an input parameter, will read and load all books in the file into the list.
 public static void loadBooks() throws IOException{
-
+bookNum = 0;
+skip = 4;
 libraryBooksTxt = Files.readString(Path.of("C:\\Users\\cjgomez\\Documents\\CS1121\\CS1121_Program5\\librarybooks.txt"));
 for(int i = 0; i < 212; i++){
     
+int txtLength = libraryBooksTxt.length();
+for(int a = skip + 1; a < txtLength;){
 
-//    allBooks[i]  = new Book(i, title, author, keywords);
+
+if(Character.isDigit(libraryBooksTxt.charAt(a))){
+
+    bookNumStr = Character.toString(libraryBooksTxt.charAt(a));
+    bookNum = Integer.parseInt(bookNumStr);
+    skip = a;
+
+    if(!(Character.isDigit(libraryBooksTxt.charAt(a+1)))&& (bookNum-1) == (i)){
+        break;
+    }
+    a++;
+
+    if(Character.isDigit(libraryBooksTxt.charAt(a))){
+        bookNumStr = bookNumStr + libraryBooksTxt.charAt(a);
+        bookNum = Integer.parseInt(bookNumStr);
+        skip = a;
+
+        if(!(Character.isDigit(libraryBooksTxt.charAt(a+1))) && (bookNum-1) == (i+1)){
+       
+        break;
+        }
+
+        a++;
+        
+
+
+        if(Character.isDigit(libraryBooksTxt.charAt(a))){
+            skip = a;
+            bookNumStr = bookNumStr + libraryBooksTxt.charAt(a);
+            bookNum = Integer.parseInt(bookNumStr);
+
+            if ((bookNum-1) == (i+1)){
+            break;
+            }
+            
+
+        }
+
+}
+}
+else {
+    a++;
+}
+
+newLine = libraryBooksTxt.indexOf("\n", skip);
+newLine2 = libraryBooksTxt.indexOf("\n", newLine+1);
+
+title = libraryBooksTxt.substring(newLine+1, newLine2);
+
+
+newLine = libraryBooksTxt.indexOf("\n", newLine2);
+newLine2 = libraryBooksTxt.indexOf("\n", newLine+1);
+
+author = libraryBooksTxt.substring(newLine+1, newLine2);
+
+newLine = libraryBooksTxt.indexOf("\n", newLine2);
+newLine2 = libraryBooksTxt.indexOf("\n", newLine+1);
+
+keywords = libraryBooksTxt.substring(newLine+1, newLine2);
+
+
+}
+System.out.println(bookNum);
+/* 
+for(int b = skip + 1; b<txtLength;b++){
+int newLineIndex = libraryBooksTxt.indexOf(b);
+}
+*/
+
+allBooks[i] = new Book(i+1, title, author, keywords);
 
 
      
@@ -58,10 +138,19 @@ for(int i = 0; i < 212; i++){
 
 }
 //A method called getAllBooks that returns a list of all books in the library. This should not be the list stored in your instance variable. It should be a copy of that list.
-public void getAllBooks(){
-    for(int i =0; i < 212; i++){
+public static void getAllBooks(){
+    for(int i =1; i < 212; i++){
 
-//System.out.println(allBooks[i].get);
+id = (allBooks[i]).getId();
+title = (allBooks[i]).getTitle();
+author = (allBooks[i]).getAuthor();
+keywords = (allBooks[i]).getKeywords();
+
+
+System.out.println(id);
+System.out.println(title);
+System.out.println(author);
+System.out.println(keywords);
 
     }
 }
