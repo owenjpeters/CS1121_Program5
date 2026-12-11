@@ -29,16 +29,28 @@ The constructor that accepts a list of books should create a clone of the list a
 The default constructor should set the books instance variable to an empty list (not null). */  
         // Constructor that builds the temp book list array from the input parameter .txt file
  static String libraryBooksTxt;
-static Book[] allBooks = new Book[212];
+static Book[] allBooks = new Book[213];
+
 private static int id;
 private static String title;
 private static String author;
 private static String keywords;
- static String bookNumStr;
- static int bookNum;
- static int skip;
- static int newLine;
- static int newLine2;
+
+static String[] Keywords;
+
+static String keyword;
+static String bookNumStr;
+static int bookNum;
+static int skip;
+static int newLine;
+static int newLine2;
+static String intString;
+static boolean checker;
+
+static int keywordCount; 
+static int[] bookList;
+static boolean validKeyword;
+
 
 
 
@@ -56,28 +68,34 @@ bookNum = 0;
 skip = 4;
 libraryBooksTxt = Files.readString(Path.of("C:\\Users\\cjgomez\\Documents\\CS1121\\CS1121_Program5\\librarybooks.txt"));
 for(int i = 0; i < 212; i++){
-    
+title = null;
+author = null;
+keywords = null;
+checker = false;
 int txtLength = libraryBooksTxt.length();
 for(int a = skip + 1; a < txtLength;){
 
+intString = Integer.toString((i+1));
 
-if(Character.isDigit(libraryBooksTxt.charAt(a))){
 
+if(((libraryBooksTxt.charAt(a) == intString.charAt(0))) || i == 0){
+ 
+    
     bookNumStr = Character.toString(libraryBooksTxt.charAt(a));
-    bookNum = Integer.parseInt(bookNumStr);
+    bookNum = (Integer.parseInt(bookNumStr)) - 1;
     skip = a;
 
-    if(!(Character.isDigit(libraryBooksTxt.charAt(a+1)))&& (bookNum-1) == (i)){
+    if(!(Character.isDigit(libraryBooksTxt.charAt(a+1)))){
         break;
     }
     a++;
 
-    if(Character.isDigit(libraryBooksTxt.charAt(a))){
+    if(libraryBooksTxt.charAt(a) == intString.charAt(1)){
         bookNumStr = bookNumStr + libraryBooksTxt.charAt(a);
-        bookNum = Integer.parseInt(bookNumStr);
+        bookNum = (Integer.parseInt(bookNumStr)) - 1;
         skip = a;
 
-        if(!(Character.isDigit(libraryBooksTxt.charAt(a+1))) && (bookNum-1) == (i+1)){
+        if(!(Character.isDigit(libraryBooksTxt.charAt(a+1)))){
        
         break;
         }
@@ -89,9 +107,9 @@ if(Character.isDigit(libraryBooksTxt.charAt(a))){
         if(Character.isDigit(libraryBooksTxt.charAt(a))){
             skip = a;
             bookNumStr = bookNumStr + libraryBooksTxt.charAt(a);
-            bookNum = Integer.parseInt(bookNumStr);
+            bookNum = (Integer.parseInt(bookNumStr)) -1;
 
-            if ((bookNum-1) == (i+1)){
+            if ((bookNum) == (i)){
             break;
             }
             
@@ -103,7 +121,7 @@ if(Character.isDigit(libraryBooksTxt.charAt(a))){
 else {
     a++;
 }
-
+}
 newLine = libraryBooksTxt.indexOf("\n", skip);
 newLine2 = libraryBooksTxt.indexOf("\n", newLine+1);
 
@@ -120,8 +138,10 @@ newLine2 = libraryBooksTxt.indexOf("\n", newLine+1);
 
 keywords = libraryBooksTxt.substring(newLine+1, newLine2);
 
+skip = newLine2;
 
-}
+
+
 System.out.println(bookNum);
 /* 
 for(int b = skip + 1; b<txtLength;b++){
@@ -129,7 +149,7 @@ int newLineIndex = libraryBooksTxt.indexOf(b);
 }
 */
 
-allBooks[i] = new Book(i+1, title, author, keywords);
+allBooks[i] = new Book(i, title, author, keywords);
 
 
      
@@ -139,7 +159,7 @@ allBooks[i] = new Book(i+1, title, author, keywords);
 }
 //A method called getAllBooks that returns a list of all books in the library. This should not be the list stored in your instance variable. It should be a copy of that list.
 public static void getAllBooks(){
-    for(int i =1; i < 212; i++){
+    for(int i =0; i < 212; i++){
 
 id = (allBooks[i]).getId();
 title = (allBooks[i]).getTitle();
@@ -147,7 +167,7 @@ author = (allBooks[i]).getAuthor();
 keywords = (allBooks[i]).getKeywords();
 
 
-System.out.println(id);
+System.out.println(id + 1);
 System.out.println(title);
 System.out.println(author);
 System.out.println(keywords);
@@ -172,9 +192,64 @@ public void getAllBooksByAuthor(){
 
 }
 //A method called getAllBooksWithKeyword that accepts a keyword as an input parameter and returns a list of all books that have that keyword associated with them. This search should not be case sensitive.
-public void getAllBooksWithKeyword(){
+public static void getAllBooksWithKeyword(){
+validKeyword = false;
+while (true) {
+    
+
+Scanner scanner = new Scanner(System.in);
+
+System.out.print("Enter a Keyword: ");
+keyword = scanner.next();
+keyword = keyword.toLowerCase();
+keyword = keyword.replaceAll("\\s+","");
+
+for (int i= 0; i < 212; i++){
+
+keywordCount = 1;
+keywords = ((allBooks[i]).getKeywords()).toLowerCase();
+keywords = keywords.replaceAll("\\s+","");
+
+if (keywords.contains(keyword)){
+
+validKeyword = true;
+id = (allBooks[i]).getId();
+title = (allBooks[i]).getTitle();
+author = (allBooks[i]).getAuthor();
+keywords = (allBooks[i]).getKeywords();
+
+
+System.out.println(id);
+System.out.println(title);
+System.out.println(author);
+System.out.println(keywords);
+}
+
+
+
+
+
 
 }
+if (validKeyword == false){
+System.out.println("Enter a Valid Keyword");
+}
+else{
+scanner.close();
+break;
+}
+scanner.close();
+}
+
+}
+
+
+
+
+
+
+
+
 //A method called getAllBooksWithTitleLike that accepts a search string as an input parameter and returns a list of all books that contain the search term in the title. This search should not be case sensitive.
 public void getAllBooksWithTitleLike(){
     
