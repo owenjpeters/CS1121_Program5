@@ -18,8 +18,9 @@ public class main {
     public static void main() {
     try {
         //switched these to a user input to allow me to also use the function
-        //Library.loadBooks("C:\\Users\\cjgomez\\Documents\\CS1121\\CS1121_Program5\\librarybooks.txt");
-        Library.loadBooks("C:\\Users\\owenj\\Desktop\\College\\MTU\\CS1121_Program5\\librarybooks.txt");
+        //changed it again so it works with all users
+            
+        Library.loadBooks();
     } catch (IOException e) {
         // TODO Auto-generated catch block
         e.printStackTrace();

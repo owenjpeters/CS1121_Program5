@@ -64,10 +64,10 @@ static boolean validKeyword;
 */
 
 //A method called loadBooks that, given the name of a file as an input parameter, will read and load all books in the file into the list.
-public static void loadBooks(String fileLocation) throws IOException{
+public static void loadBooks() throws IOException{
 bookNum = 0;
 skip = 4;
-libraryBooksTxt = Files.readString(Path.of(fileLocation));
+libraryBooksTxt = Files.readString(Path.of("CS1121_Program5","librarybooks.txt"));
 for(int i = 0; i < 212; i++){
 title = null;
 author = null;
@@ -143,7 +143,7 @@ skip = newLine2;
 
 
 
-System.out.println(bookNum);
+System.out.println(bookNum + 1);
 /* 
 for(int b = skip + 1; b<txtLength;b++){
 int newLineIndex = libraryBooksTxt.indexOf(b);
@@ -156,6 +156,7 @@ allBooks[i] = new Book(i, title, author, keywords);
      
 
 }
+System.out.println("All books loaded");
 
 }
 //A method called getAllBooks that returns a list of all books in the library. This should not be the list stored in your instance variable. It should be a copy of that list.
