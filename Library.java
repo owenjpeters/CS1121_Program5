@@ -12,13 +12,13 @@
  * 
  * @date 12/7/2026
  */
-import java.util.Collection;
-import java.util.Scanner;
-import java.util.List;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+import java.util.Set;
 
 public class Library{
 
@@ -52,8 +52,8 @@ static int[] bookList;
 static boolean validKeyword;
 
 
-
-
+/*
+  //Does this do anything besides throw errors? lmk
         public Library(String filePath) {
             ArrayList tempBookList = new ArrayList();
             Scanner bookScanner = new Scanner(filePath);
@@ -61,12 +61,13 @@ static boolean validKeyword;
                     tempBookList.add(bookScanner.nextLine());
                 }
         }
+*/
 
 //A method called loadBooks that, given the name of a file as an input parameter, will read and load all books in the file into the list.
-public static void loadBooks() throws IOException{
+public static void loadBooks(String fileLocation) throws IOException{
 bookNum = 0;
 skip = 4;
-libraryBooksTxt = Files.readString(Path.of("C:\\Users\\cjgomez\\Documents\\CS1121\\CS1121_Program5\\librarybooks.txt"));
+libraryBooksTxt = Files.readString(Path.of(fileLocation));
 for(int i = 0; i < 212; i++){
 title = null;
 author = null;
@@ -175,18 +176,30 @@ System.out.println(keywords);
     }
 }
 //A method called removeBook that, given a Book as an input parameter, removes it from your books list.
-public void removeBook(String book){
+public static void removeBook(String book){
 //tempBookList.remove(book);
 }
 //A method called getBookById that, given an id as an input parameter, returns the book that has that id.
-public void getBookById(){
+public static void getBookById(){
 
 }
 //A method called getAllKeywords that returns a list of every keyword used in the library. It should not contain duplicates.
-//HINT: You can remove duplicates from a list by converting the list to a Set, then back into a list. Set.copyOf(Collection coll) will create a Set that contains all elements in a given class in the collection library. A similar method exists for Lists.
-public void getAllKeywords(){
+public static void getAllKeywords() {
+    List<String> allKeywords = new ArrayList<>();
+    for (Book book : allBooks) {
+        if (book != null && book.getKeywords() != null) {
+            for (String kw : book.getKeywords().split(",")) {
+                String cleaned = kw.trim().toLowerCase();
+                if (!cleaned.isEmpty()) {
+                    allKeywords.add(cleaned);
+                }
+            }
+        }
+    }
 
-}
+    Set<String> uniqueKeywords = Set.copyOf(allKeywords); 
+    System.out.println(List.copyOf(uniqueKeywords));
+}                   
 //A method called getAllBooksByAuthor that accepts an author’s full name as an input parameter and returns a list of all books that were written by that author. This search should not be case sensitive.
 public void getAllBooksByAuthor(){
 
@@ -242,26 +255,31 @@ scanner.close();
 }
 
 }
-
-
-
-
-
-
-
-
 //A method called getAllBooksWithTitleLike that accepts a search string as an input parameter and returns a list of all books that contain the search term in the title. This search should not be case sensitive.
-public void getAllBooksWithTitleLike(){
-    String booksWithTitle [];
-Scanner scanner = new Scanner(System.in);
-    System.out.print("Enter a Book Title: ");
-    keyword = scanner.next();
-    keyword = keyword.toLowerCase();
-    keyword = keyword.replaceAll("\\s+", "");
-    for (int i = 0; i < 212; i++){
-    title = (allBooks[i]).getTitle();
-    if (title.contains("keyword")==true){
-    booksWithTitle[i]=keyword;
+public static void getAllBooksWithTitleLike(String searchTerm) {
+    if (searchTerm == null) {
+        throw new IllegalArgumentException("INVALID INPUT");
     }
-}
-}
+
+    List<Book> matches = new ArrayList<>();
+    String keyword = searchTerm.toLowerCase().trim();
+
+    for (int i = 0; i < allBooks.length; i++) {
+        Book book = allBooks[i];
+        if (book != null && book.getTitle() != null
+                && book.getTitle().toLowerCase().contains(keyword)) {
+            matches.add(book);
+            int id = book.getId();
+            String title = book.getTitle();
+            String author = book.getAuthor();
+            String keywords = book.getKeywords();
+            System.out.println(id);
+            System.out.println(title);
+            System.out.println(author);
+            System.out.println(keywords);
+            System.out.println();  // blank line between books
+        }
+    }
+    if (matches.isEmpty()) {
+        System.out.println("No books found containing \"" + searchTerm + "\".");
+    }}}
