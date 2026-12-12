@@ -252,6 +252,16 @@ scanner.close();
 
 //A method called getAllBooksWithTitleLike that accepts a search string as an input parameter and returns a list of all books that contain the search term in the title. This search should not be case sensitive.
 public void getAllBooksWithTitleLike(){
-    
+    String booksWithTitle [];
+Scanner scanner = new Scanner(System.in);
+    System.out.print("Enter a Book Title: ");
+    keyword = scanner.next();
+    keyword = keyword.toLowerCase();
+    keyword = keyword.replaceAll("\\s+", "");
+    for (int i = 0; i < 212; i++){
+    title = (allBooks[i]).getTitle();
+    if (title.contains("keyword")==true){
+    booksWithTitle[i]=keyword;
+    }
 }
 }
