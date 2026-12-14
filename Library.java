@@ -37,6 +37,7 @@ private static String author;
 private static String keywords;
 
 static String[] Keywords;
+static String Author;
 
 static String keyword;
 static String bookNumStr;
@@ -51,6 +52,8 @@ static int keywordCount;
 static int[] bookList;
 static boolean validKeyword;
 
+static boolean validAuthor;
+static int authorCount;
 
 /*
   //Does this do anything besides throw errors? lmk
@@ -202,8 +205,44 @@ public static void getAllKeywords() {
     System.out.println(List.copyOf(uniqueKeywords));
 }                   
 //A method called getAllBooksByAuthor that accepts an author’s full name as an input parameter and returns a list of all books that were written by that author. This search should not be case sensitive.
-public void getAllBooksByAuthor(){
+public static void getAllBooksByAuthor(){
+    validAuthor = false;
+    while (true) {
+        Scanner scanner = new Scanner(System.in);
 
+        System.out.print("Enter an Author: ");
+        author = scanner.next();
+        author = author.toLowerCase();
+        author = author.replaceAll("\\s+","");
+
+        for (int i= 0; i < 212; i++){
+
+            authorCount = 1;
+            Author = ((allBooks[i]).getAuthor()).toLowerCase();
+            Author = Author.replaceAll("\\s+","");
+
+            if (Author.contains(author)){
+                validAuthor = true;
+                id = (allBooks[i]).getId();
+                title = (allBooks[i]).getTitle();
+                author = (allBooks[i]).getAuthor();
+                keywords = (allBooks[i]).getKeywords();
+
+                System.out.println(id);
+                System.out.println(title);
+                System.out.println(author);
+                System.out.println(keywords);
+            }
+        }
+        if (validAuthor == false){
+            System.out.println("Enter a Valid Keyword");
+        }
+        else{
+            scanner.close();
+            break;
+        }
+    scanner.close();
+    }
 }
 //A method called getAllBooksWithKeyword that accepts a keyword as an input parameter and returns a list of all books that have that keyword associated with them. This search should not be case sensitive.
 public static void getAllBooksWithKeyword(){
