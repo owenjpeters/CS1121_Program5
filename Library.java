@@ -28,7 +28,6 @@ import java.util.Set;
 public class Library {
 
     /*The Library class will contain the majority of your code. It will have one instance variable: a private list of books.
-
 Your class should have 2 constructors. One constructor that accepts a list of books, and a default constructor. 
 The constructor that accepts a list of books should create a clone of the list and store it in the instance variable. 
 The default constructor should set the books instance variable to an empty list (not null). */

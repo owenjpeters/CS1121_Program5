@@ -19,12 +19,9 @@
 import java.io.IOException;
 
 public class main {
-    public static void main() throws IOException {
-    //switched these to a user input to allow me to also use the function
-    //changed it again so it works with all users            
+    public static void main() throws IOException {         
     Library.loadBooks();
-    Library.getBookById();
-
+    //Library.getBookById();
     //Library.getAllBooks();
     //Library.getAllBooksWithKeyword();
     //Library.getAllKeywords();
