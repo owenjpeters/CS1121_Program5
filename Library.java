@@ -156,7 +156,7 @@ public static void getAllBooks(){
     for(int i =0; i < 212; i++){
 
 if (id != -1){    
-id = (allBooks[i]).getId();}
+id = (allBooks[i]).getId();
 title = (allBooks[i]).getTitle();
 author = (allBooks[i]).getAuthor();
 keywords = (allBooks[i]).getKeywords();}
@@ -167,8 +167,7 @@ System.out.println(title);
 System.out.println(author);
 System.out.println(keywords);
 
-    }
-}
+    }}
 //A method called removeBook that, given a Book as an input parameter, removes it from your books list.
 public static void removeBook(){
 int bookInput;
