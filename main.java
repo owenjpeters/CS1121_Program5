@@ -75,8 +75,10 @@ public class main {
         default:{
         System.out.println("please enter a valid number");
         }
+    
+    } 
     scanner.close(); 
-    }
+    break;
 }
 }
 }
