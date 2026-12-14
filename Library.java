@@ -10,8 +10,11 @@
  *
  * @author Seth Perry
  * @email sperry@mtu.edu
+ * 
+ * @author Al Schlosser
+ * @email agschlos@mtu.edu
  *
- * @date 12/7/2026
+ * @date 12/14/2026
  */
 import java.io.IOException;
 import java.nio.file.Files;
@@ -133,12 +136,6 @@ The default constructor should set the books instance variable to an empty list 
             skip = newLine2;
 
             System.out.println(bookNum + 1);
-            /* 
-for(int b = skip + 1; b<txtLength;b++){
-int newLineIndex = libraryBooksTxt.indexOf(b);
-}
-             */
-
             allBooks[i] = new Book(i, title, author, keywords);
 
         }
@@ -176,7 +173,7 @@ int newLineIndex = libraryBooksTxt.indexOf(b);
 
     }
 //A method called getBookById that, given an id as an input parameter, returns the book that has that id.
-// owen is a chud
+
     public static void getBookById() {
         int bookInput;
         Scanner scanner = new Scanner(System.in);
