@@ -155,10 +155,11 @@ System.out.println("All books loaded");
 public static void getAllBooks(){
     for(int i =0; i < 212; i++){
 
-id = (allBooks[i]).getId();
+if (id != -1){    
+id = (allBooks[i]).getId();}
 title = (allBooks[i]).getTitle();
 author = (allBooks[i]).getAuthor();
-keywords = (allBooks[i]).getKeywords();
+keywords = (allBooks[i]).getKeywords();}
 
 
 System.out.println(id + 1);
@@ -169,8 +170,14 @@ System.out.println(keywords);
     }
 }
 //A method called removeBook that, given a Book as an input parameter, removes it from your books list.
-public static void removeBook(String book){
-//tempBookList.remove(book);
+public static void removeBook(){
+int bookInput;
+    Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a book id: ");
+        bookInput = scanner.nextInt();
+        scanner.close();
+        allBooks[bookInput]=null;
+
 }
 //A method called getBookById that, given an id as an input parameter, returns the book that has that id.
 public static void getBookById(){
@@ -285,7 +292,12 @@ scanner.close();
 
 }
 //A method called getAllBooksWithTitleLike that accepts a search string as an input parameter and returns a list of all books that contain the search term in the title. This search should not be case sensitive.
-public static void getAllBooksWithTitleLike(String searchTerm) {
+public static void getAllBooksWithTitleLike() {
+    String searchTerm;
+    Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a search term: ");
+        searchTerm = scanner.next();
+        scanner.close();
     if (searchTerm == null) {
         throw new IllegalArgumentException("INVALID INPUT");
     }

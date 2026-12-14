@@ -40,7 +40,7 @@ All instance variables should be private, and you should create getters and sett
         public String getTitle(){
            return this.title;
         }
-        public void setTitle(String title){
+        public static void setTitle(String title){
             this.title = title; 
         }
 
