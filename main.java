@@ -6,14 +6,17 @@ import java.util.Scanner;
  * 
  * @author Owen Petersen
  * @email ojpeters@mtu.edu
- * 
+ *
  * @author Cruz Gomez
  * @email @cjgomez@mtu.edu
- * 
+ *
  * @author Seth Perry
  * @email sperry@mtu.edu
  * 
- * @date 12/7/2026
+ * @author Al Schlosser
+ * @email agschlos@mtu.edu
+ *
+ * @date 12/14/2026
  */
 public class main {
     public static void main() {
@@ -42,24 +45,31 @@ public class main {
         case(1):
         {
         Library.getAllBooks();
-}
+        break;
+        }
         case(2):{
         Library.removeBook();
+        break;
         }
         case(3):{
         Library.getBookById();
+        break;
         }
         case(4):{
         Library.getAllKeywords();
+        break;
         }
         case(5):{
         Library.getAllBooksByAuthor();
+        break;
         }
         case(6):{
         Library.getAllBooksWithKeyword();
+        break;
         }
         case(7):{
         Library.getAllBooksWithTitleLike();
+        break;
 
         }
         default:{

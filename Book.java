@@ -3,14 +3,17 @@
  * 
  * @author Owen Petersen
  * @email ojpeters@mtu.edu
- * 
+ *
  * @author Cruz Gomez
  * @email @cjgomez@mtu.edu
- * 
+ *
  * @author Seth Perry
  * @email sperry@mtu.edu
  * 
- * @date 12/7/2026
+ * @author Al Schlosser
+ * @email agschlos@mtu.edu
+ *
+ * @date 12/14/2026
  */
 public class Book {
 /*Create a book class to hold a title, an author, an integer id, and a list of keywords. 
