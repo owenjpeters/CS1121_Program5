@@ -55,17 +55,6 @@ static boolean validKeyword;
 static boolean validAuthor;
 static int authorCount;
 
-/*
-  //Does this do anything besides throw errors? lmk
-        public Library(String filePath) {
-            ArrayList tempBookList = new ArrayList();
-            Scanner bookScanner = new Scanner(filePath);
-                while (bookScanner.hasNextLine()) {
-                    tempBookList.add(bookScanner.nextLine());
-                }
-        }
-*/
-
 //A method called loadBooks that, given the name of a file as an input parameter, will read and load all books in the file into the list.
 public static void loadBooks() throws IOException{
 bookNum = 0;
