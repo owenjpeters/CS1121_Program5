@@ -16,6 +16,7 @@
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -60,7 +61,11 @@ The default constructor should set the books instance variable to an empty list 
     public static void loadBooks() throws IOException {
         bookNum = 0;
         skip = 4;
-        libraryBooksTxt = Files.readString(Path.of("CS1121_Program5", "librarybooks.txt"));
+      
+         Path pathToFile = Paths.get("librarybooks.txt");
+    
+            libraryBooksTxt = Files.readString(pathToFile.toAbsolutePath());
+       
         for (int i = 0; i < 212; i++) {
             title = null;
             author = null;
@@ -179,10 +184,10 @@ int newLineIndex = libraryBooksTxt.indexOf(b);
         bookInput = scanner.nextInt();
         scanner.close();
 
-       id = (allBooks[bookInput]).getId();
-        title = (allBooks[bookInput]).getTitle();
-        author = (allBooks[bookInput]).getAuthor();
-        keywords = (allBooks[bookInput]).getKeywords();
+       id = (allBooks[bookInput - 1 ]).getId();
+        title = (allBooks[bookInput - 1]).getTitle();
+        author = (allBooks[bookInput - 1]).getAuthor();
+        keywords = (allBooks[bookInput - 1]).getKeywords();
         System.out.println(id + 1);
         System.out.println(title);
         System.out.println(author);

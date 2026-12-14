@@ -15,15 +15,10 @@ import java.io.IOException;
  * @date 12/7/2026
  */
 public class main {
-    public static void main() {
-    try {
-        //switched these to a user input to allow me to also use the function
-        //changed it again so it works with all users            
-        Library.loadBooks();
-    } 
-    catch (IOException e) {
-        e.printStackTrace();
-    }
+    public static void main() throws IOException {
+    //switched these to a user input to allow me to also use the function
+    //changed it again so it works with all users            
+    Library.loadBooks();
     Library.getBookById();
     
     //Library.getAllBooks();
