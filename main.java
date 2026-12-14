@@ -24,6 +24,8 @@ public class main {
     catch (IOException e) {
         e.printStackTrace();
     }
+    Library.getBookById();
+    
     //Library.getAllBooks();
     //Library.getAllBooksWithKeyword();
     //Library.getAllKeywords();
