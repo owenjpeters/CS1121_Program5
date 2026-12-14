@@ -1,19 +1,16 @@
 /**
- * The Library class. Handles storage and retrieval of books.
- *
+ * The book class. Holds a title, author, integer id, and a list of keywords for use in the library class
+ * 
  * @author Owen Petersen
  * @email ojpeters@mtu.edu
- *
+ * 
  * @author Cruz Gomez
  * @email @cjgomez@mtu.edu
- *
+ * 
  * @author Seth Perry
  * @email sperry@mtu.edu
  * 
- * @author Al Schlosser
- * @email agschlos@mtu.edu
- *
- * @date 12/14/2026
+ * @date 12/7/2026
  */
 public class Book {
 /*Create a book class to hold a title, an author, an integer id, and a list of keywords. 
@@ -32,6 +29,8 @@ All instance variables should be private, and you should create getters and sett
             this.author = author;
             this.keywords = keywords;
         }
+
+        
 
         public int getId(){
            return this.id;
@@ -62,4 +61,5 @@ All instance variables should be private, and you should create getters and sett
         }
 
         
+    
     }
